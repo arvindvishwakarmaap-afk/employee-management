@@ -14,6 +14,7 @@ app.get("/", (req, res) => {
     res.send(`
         <h1>Employee Management Application</h1>
         <h2>Employee List</h2>
+        <h2>Version 2.0</h2>
         <ul>
             ${employees.map(e => `<li>${e.id} - ${e.name}</li>`).join("")}
         </ul>
