@@ -1,0 +1,41 @@
+
+name: Employee Multi Stage Deployment
+
+on:
+  workflow_dispatch:
+
+jobs:
+  dev:
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - uses: actions/checkout@v4
+      - name: DEV Deployment
+        run: echo "Deploying to DEV"
+
+  qa:
+    needs: dev
+    runs-on: ubuntu-latest
+    environment: qa
+    steps:
+      - uses: actions/checkout@v4
+      - name: QA Deployment
+        run: echo "Deploying to QA"
+
+  uat:
+    needs: qa
+    runs-on: ubuntu-latest
+    environment: uat
+    steps:
+      - uses: actions/checkout@v4
+      - name: UAT Deployment
+        run: echo "Deploying to UAT"
+
+  production:
+    needs: uat
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Production Deployment
+        run: echo "Deploying to Production"
